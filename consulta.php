@@ -6,16 +6,16 @@ $jsonFile = 'usuarios.json';
 
 if (!file_exists($jsonFile)) {
     http_response_code(500);
-    echo json_encode(["erro" => "Arquivo usuarios.json não encontrado no servidor"]);
+    echo "API FEITA POR ELITEXSPAM\n\n" . json_encode(["erro" => "Arquivo usuarios.json nao encontrado"], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     exit;
 }
 
 $jsonData = file_get_contents($jsonFile);
 $usuarios = json_decode($jsonData, true);
 
-if (!$usuarios) {
+if (!is_array($usuarios)) {
     http_response_code(500);
-    echo json_encode(["erro" => "Erro ao decodificar o arquivo JSON"]);
+    echo "API FEITA POR ELITEXSPAM\n\n" . json_encode(["erro" => "Erro ao ler o arquivo JSON"], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     exit;
 }
 
@@ -52,4 +52,7 @@ $resultados = array_filter($usuarios, function ($user) {
     return true;
 });
 
-echo json_encode(array_values($resultados), JSON_UNESCAPED_UNICODE);
+$listaFinal = array_values($resultados);
+
+echo "API FEITA POR ELITEXSPAM\n\n";
+echo json_encode($listaFinal, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
